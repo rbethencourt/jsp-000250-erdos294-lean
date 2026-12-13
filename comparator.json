@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos294.hasUnitFractionSolution_one",
+    "Erdos294.t_le_succ",
+    "Erdos294.erdos_294",
+    "Erdos294.erdos_294.variants.erdos_graham_upper"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

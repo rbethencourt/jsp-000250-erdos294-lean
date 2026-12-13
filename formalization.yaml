@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lean 4 Formalization of Erdős Problem #294 (JSP-000250)"
+  description: >-
+    A complete, elementary, clean-room Lean 4 formalization of Erdős Problem #294
+    (JSP-000250), proving the Erdős–Graham upper bound t(N) ≪ N / log N and the
+    Liu–Sawhney lower bound N / (log N · (log log N)^3 · (log log log N)^6) ≪ t(N)
+    for t(N), the least positive integer t with no unit-fraction representation
+    1 = 1/n₁ + ... + 1/n_k with t = n₁ < ... < n_k ≤ N. Constructed via Chebyshev
+    primorial and lcm bounds, smooth and bounded-Ω integer sets via Markov's
+    inequality, finite Bernoulli Fourier analysis with an elementary Chernoff bound
+    and phase-argument major-arc estimate, Bloom–Liu–Sawhney minor-arc prime-power
+    divisibility, and a unified two-scale unit-fraction assembly, with zero sorry,
+    zero native_decide, and standard axioms only.
+  authors:
+    - "Ryan Bethencourt"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ryan Bethencourt"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11D68", "11B75", "11L07"]
+
+sources:
+  - title: "On further questions regarding unit fractions"
+    authors:
+      - "Yang P. Liu"
+      - "Mehtaab Sawhney"
+    type: "paper"
+    location: "arXiv:2404.07113 (2024), Theorem 1.6 and Section 4"
+    relationship: "other"
+    note: "Original mathematical solution reference listed in JSP-000250 (no mathematical solver claim is made by the formalization author)."
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    type: "book"
+    location: "Monographies de L'Enseignement Mathématique, No. 28 (1980), p. 35"
+    relationship: "other"
+    note: "Original problem source listed in JSP-000250."
+  - title: "Formal Conjectures: ErdosProblems/294.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/294.lean"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/294.lean"
+    relationship: "other"
+    note: "Formalized statements matching Challenge.lean word-for-word."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/294.lean"
+    relationship: "builds-on"
+    note: "Proves all four theorems formalized in FormalConjectures/ErdosProblems/294.lean."
+
+status:
+  scope: >-
+    Proves the full, unrestricted statements of Erdős Problem #294 (JSP-000250),
+    including the main theorem (Erdos294.erdos_294, with explicit exponent K = 6),
+    the Erdős–Graham upper bound (Erdos294.erdos_294.variants.erdos_graham_upper),
+    and the two helper theorems (Erdos294.hasUnitFractionSolution_one and
+    Erdos294.t_le_succ), with zero sorry, zero native_decide, and standard axioms only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Antigravity"]
+      framework: "Open Recursion Lean Gen 14/15"
+      tool_setup: >-
+        Human-directed Open Recursion Lean Gen 14/15 proof architecture and
+        multi-kernel verification workflow running locally on Apple Silicon (M5 Max).
+      cost:
+        wall_time: "~40 minutes"
+        spend_usd: "not tracked"
+        hardware: "local machine (Apple M5 Max MacBook, 48 GB unified memory)"
+      prompting_notes: >-
+        Clean-room 6-module self-contained Lean 4 proof (Defs, UpperBound,
+        PrimeBounds, Fourier, MinorArcs, Main) using Mathlib Chebyshev/Bertrand
+        estimates, elementary Markov smooth-set density, finite Bernoulli Fourier
+        analysis with elementary Chernoff and major-arc argument bounds, minor-arc
+        prime-power divisibility, and a unified two-scale unit-fraction assembly,
+        verified with zero sorry, zero native_decide, and paranoid 6-kernel
+        comparator.
+  spend_usd: "not tracked"
+  notes: >-
+    Complete zero-sorry Lean 4 formalization built and verified locally with
+    Open Recursion Lean Gen 14/15.
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Ryan Bethencourt"
+  notes: >-
+    Statement definitions and theorem signatures in Challenge.lean and Erdos294/
+    match google-deepmind/formal-conjectures/FormalConjectures/ErdosProblems/294.lean
+    at commit 9c07ad104a66d835e6318480010d5c17f940adec word-for-word, and pass
+    lake comparator --inadvisably-no-sandbox --paranoid across all 6 kernels.
+
+alignment:
+  namespace: "Erdos294"
+  statements:
+    - source: "Erdős Problem #294 / JSP-000250 (Erdős–Graham 1980, Liu–Sawhney 2024)"
+      lean: "Erdos294.erdos_294"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos294.erdos_294 in google-deepmind/formal-conjectures (explicit K = 6)."
+    - source: "Erdős–Graham Upper Bound / JSP-000250"
+      lean: "Erdos294.erdos_294.variants.erdos_graham_upper"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos294.erdos_294.variants.erdos_graham_upper in google-deepmind/formal-conjectures."
+    - source: "Base Case m = 1 / JSP-000250"
+      lean: "Erdos294.hasUnitFractionSolution_one"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos294.hasUnitFractionSolution_one in google-deepmind/formal-conjectures."
+    - source: "Trivial Upper Bound t(N) ≤ N + 1 / JSP-000250"
+      lean: "Erdos294.t_le_succ"
+      module: "Solution"
+      status: "proved"
+      note: "Exact match to Erdos294.t_le_succ in google-deepmind/formal-conjectures."
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures team,
+  Paul Erdős, Ronald L. Graham, Yang P. Liu, Mehtaab Sawhney, and The Justin Sun Prize.
